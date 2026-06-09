@@ -4,7 +4,7 @@
 > Powered by the high-performance serverless backend deployed on Cloudflare Workers and monetized on RapidAPI Hub.
 
 [![NPM Version](https://img.shields.io/badge/npm-v1.0.0-blue?style=flat-square)](https://www.npmjs.com/)
-[![RapidAPI](https://img.shields.io/badge/Available%20on-RapidAPI%20Hub-blueviolet?style=flat-square)](https://rapidapi.com/)
+[![RapidAPI](https://img.shields.io/badge/Available%20on-RapidAPI%20Hub-blueviolet?style=flat-square)](https://rapidapi.com/sergiocalvog/api/ai-web-to-markdown-extract-api-url-to-clean-json-for-llms)
 [![License](https://img.shields.io/badge/license-MIT-green?style=flat-square)](LICENSE)
 
 ---
@@ -16,7 +16,7 @@ Standard web scrapers return bloated HTML with navigation menus, sidebars, cooki
 2. **Extreme Token Costs:** Up to 80-90% of the input text consists of irrelevant layout code.
 3. **Loss of Context:** Hallucinations increase when the model is distracted by cookie banners or footer links.
 
-This SDK connects directly to the optimized **AI Web-to-Markdown Extract API** hosted on RapidAPI. The backend runs a proprietary **Extreme Anti-Noise cleaning algorithm** in the edge before orchestrating with **Google Gemini 2.5 Flash Lite**. According to recent benchmarks on LLM data ingestion architectures:
+This SDK connects directly to the optimized [AI Web-to-Markdown Extract API](https://rapidapi.com/sergiocalvog/api/ai-web-to-markdown-extract-api-url-to-clean-json-for-llms) hosted on RapidAPI. The backend runs a proprietary **Extreme Anti-Noise cleaning algorithm** in the edge before orchestrating with **Google Gemini 2.5 Flash Lite**. According to recent benchmarks on LLM data ingestion architectures:
 * **98% Boilerplate Pruned:** All `<nav>`, `<footer>`, `<script>`, `<style>`, forms, advertisement banners, and cookie consent wrappers (GDPR popups) are removed.
 * **80% Token Reduction:** Styling attributes (`class`, `id`, `style`, `data-*`) are stripped, compressing input token usage up to 5x.
 * **Strict Tabular Structure:** Tables are automatically detected and structured as standard Markdown tables.
