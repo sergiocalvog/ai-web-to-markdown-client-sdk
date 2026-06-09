@@ -69,6 +69,29 @@ const result = await client.extract(targetUrl, {
 });
 ```
 
+### 4. Python Integration Example
+If you are developing in Python, you can fetch clean Markdown from the API using the `requests` library:
+
+```python
+import requests
+
+url = "https://ai-web-to-markdown-extract-api-url-to-clean-json-for-llms.p.rapidapi.com/extract"
+payload = {"url": "https://news.ycombinator.com/"}
+headers = {
+    "x-rapidapi-key": "YOUR_RAPIDAPI_KEY_HERE",
+    "x-rapidapi-host": "ai-web-to-markdown-extract-api-url-to-clean-json-for-llms.p.rapidapi.com",
+    "Content-Type": "application/json"
+}
+
+response = requests.post(url, json=payload, headers=headers)
+result = response.json()
+print(result["markdown_limpio"])
+```
+
+### 5. RAG Pipeline Ingestion Best Practices
+*   **Markdown Chunking:** Since the output is structured Markdown, use Markdown-based text splitters (e.g., `MarkdownHeaderTextSplitter` in LangChain) to chunk your data by headers (`#`, `##`, `###`) instead of arbitrary character boundaries, preserving semantic integrity.
+*   **Vector Search Cosine Similarity:** Feeding clean Markdown directly into your embeddings model (e.g., `text-embedding-3-small`) boosts vector similarity scores because it eliminates noisy page sections (headers, footers, scripts).
+
 ---
 
 ## 📊 Performance Benchmarks
